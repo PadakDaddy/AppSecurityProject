@@ -163,6 +163,7 @@
     <Content Include="WebGoatCoins\Catalog.aspx" />
     <Content Include="WebGoatCoins\ChangePassword.aspx" />
     <Content Include="WebGoatCoins\CustomerLogin.aspx" />
+    <Content Include="WebGoatCoins\CustomerManagement.aspx" />
     <Content Include="WebGoatCoins\CustomerSettings.aspx" />
     <Content Include="WebGoatCoins\Debug.aspx" />
     <Content Include="WebGoatCoins\ForgotPassword.aspx" />
@@ -866,6 +867,13 @@
     </Compile>
     <Compile Include="WebGoatCoins\CustomerLogin.aspx.designer.cs">
       <DependentUpon>CustomerLogin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WebGoatCoins\CustomerManagement.aspx.cs">
+      <DependentUpon>CustomerManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WebGoatCoins\CustomerManagement.aspx.designer.cs">
+      <DependentUpon>CustomerManagement.aspx</DependentUpon>
     </Compile>
     <Compile Include="WebGoatCoins\CustomerSettings.aspx.cs">
       <DependentUpon>CustomerSettings.aspx</DependentUpon>

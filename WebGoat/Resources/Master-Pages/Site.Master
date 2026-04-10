@@ -307,26 +307,31 @@
     <div class="FullWidth ContentMain">
         <div class="container_24 clearfix ContentArea">
             <div class="grid_5 alpha">
-                <ul class="menu" id="menu">
-                    
-                    <li class="expand">
-                        <a href="#">GlobalConnect Portal</a>
-                        <ul class="acitem" style="display: block;">
-                            <li><a href='<%= Page.ResolveUrl("~/WebGoatCoins/MainPage.aspx") %>'>Dashboard & Upload</a></li>
-                            <li> <a href='<%= Request.Cookies["customerNumber"] != null ? Page.ResolveUrl("~/WebGoatCoins/Orders.aspx?customerID=") + Request.Cookies["customerNumber"].Value : "#" %>'> View My Orders</a></li>
-                        </ul>
-                    </li>
+    <ul class="menu" id="menu">
+        <li class="expand">
+            <a href="#"> GlobalConnect Portal</a>
+            <ul class="acitem" style="display: block;">
+                <li><a href='<%= Page.ResolveUrl("~/WebGoatCoins/MainPage.aspx") %>'> Dashboard & Upload</a></li>
+                <li><a href='<%= Page.ResolveUrl("~/WebGoatCoins/Catalog.aspx") %>'> Job/Product Search</a></li>
+                <li><a href='<%= Page.ResolveUrl("~/WebGoatCoins/Orders.aspx?customerID=") + (Request.Cookies["customerNumber"] != null ? Request.Cookies["customerNumber"].Value : "0") %>'> View My Orders</a></li>
+            </ul>
+        </li>
 
-                    <li class="expand">
-                        <a href="#">Account Management</a>
-                        <ul class="acitem" style="display: block;">
-                            <li><a href='<%= Page.ResolveUrl("~/WebGoatCoins/CustomerLogin.aspx") %>'>Login / Switch User</a></li>
-                            <li><a href='<%= Page.ResolveUrl("~/WebGoatCoins/Logout.aspx") %>'>Secure Logout</a></li>
-                        </ul>
-                    </li>
+<li class="expand">
+    <a href="#">👤 Management</a>
+    <ul class="acitem" style="display: block;">
+      
+        <% if (Context.User.Identity.IsAuthenticated && 
+              (Context.User.Identity.Name == "matthew@test.com" || Context.User.Identity.Name == "admin")) { %>
+            <li><a href='<%= Page.ResolveUrl("~/WebGoatCoins/CustomerManagement.aspx") %>'> Admin Panel</a></li>
+        <% } %>
 
-                </ul>
-            </div>
+        <li><a href='<%= Page.ResolveUrl("~/WebGoatCoins/CustomerLogin.aspx") %>'> Login / Switch User</a></li>
+        <li><a href='<%= Page.ResolveUrl("~/WebGoatCoins/Logout.aspx") %>'> Secure Logout</a></li>
+    </ul>
+</li>
+    </ul>
+</div>
             <div class="grid_19 omega">
                 
                 <div class="temp breadCrumb clearfix">

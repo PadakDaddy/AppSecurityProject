@@ -1,4 +1,4 @@
-<%@ Page Title="" Language="C#" MasterPageFile="~/Resources/Master-Pages/Site.Master" AutoEventWireup="true" CodeBehind="MainPage.aspx.cs" Inherits="OWASP.WebGoat.NET.MainPage" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Resources/Master-Pages/Site.Master" AutoEventWireup="true" CodeBehind="MainPage.aspx.cs" Inherits="OWASP.WebGoat.NET.MainPage" %>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="HelpContentPlaceholder" runat="server">
     Try uploading content that will run on the server, such as an .aspx file! 
@@ -27,10 +27,10 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="BodyContentPlaceholder" runat="server">
 
-    <script type="text/javascript">
-        $(document).ready(function() {
-            var admin = <%= (User.IsInRole("admin") ? 1 : 0 ) %>;  
-            if(admin == 0) //not an admin
+<script type="text/javascript">
+    $(document).ready(function () {
+        var admin = <%= (User.Identity.Name == "matthew@test.com" || User.Identity.Name == "admin" ? 1 : 0 ) %>;
+         if (admin == 0) //not an admin
             { 
                 $("#ctl00_BodyContentPlaceholder_logoFileName").hide();
                 $("#ctl00_BodyContentPlaceholder_question_id").hide();
@@ -49,7 +49,7 @@
 
      
 
-    </script>
+</script>
 
 
     <h1 class="title-regular-4 clearfix">Welcome to the WebGoat Coins Customer Portal!</h1>
