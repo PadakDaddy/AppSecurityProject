@@ -40,3 +40,5 @@ The application is pre-configured to connect to the following local MySQL enviro
 ## Developer
 **Matthew (Sungmin) Leem**
 Software Engineering Technology, Conestoga College
+**Zumhliansang (Lian) Lungler**
+Software Engineering Technology, Conestoga College
