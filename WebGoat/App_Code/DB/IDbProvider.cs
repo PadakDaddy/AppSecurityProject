@@ -45,6 +45,8 @@ namespace OWASP.WebGoat.NET.App_Code.DB
 
         DataSet GetProductsAndCategories(int catNumber);
 
+        DataSet GetProductsBySearch(string keyword);
+
         DataSet GetEmailByName(string name);
 
         string GetEmailByCustomerNumber(string num);

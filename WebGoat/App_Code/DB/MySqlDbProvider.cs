@@ -222,6 +222,37 @@ namespace OWASP.WebGoat.NET.App_Code.DB
             return output;
         }
 
+        public DataSet GetProductsBySearch(string keyword)
+        {
+            DataSet ds = new DataSet();
+
+            string sql = "SELECT productCode, productName, buyPrice, productImage FROM products WHERE productName LIKE @keyword";
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(_connectionString))
+                {
+                    MySqlCommand cmd = new MySqlCommand(sql, connection);
+
+                    cmd.Parameters.AddWithValue("@keyword", "%" + keyword + "%");
+
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    da.Fill(ds, "products");
+                    return ds;
+                }
+            }
+            catch (Exception ex)
+            {
+                log.Error("Error searching products", ex);
+
+                DataTable dt = new DataTable("products");
+                ds.Tables.Add(dt);
+                return ds;
+            }
+        }
+
+        // --- 기존 GetCustomerEmails 메서드 아래에 위 코드를 추가하시면 됩니다 ---
+
         public DataSet GetCustomerDetails(string customerNumber)
         {
             /*

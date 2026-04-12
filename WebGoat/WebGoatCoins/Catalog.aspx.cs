@@ -13,45 +13,81 @@ namespace OWASP.WebGoat.NET.WebGoatCoins
     public partial class Catalog : System.Web.UI.Page
     {
         private IDbProvider du = Settings.CurrentDbProvider;
-        
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                DisplayAllProducts();
+            }
+        }
+
+        private void DisplayAllProducts()
+        {
+            lblOutput.Text = ""; 
             DataSet ds = du.GetProductsAndCategories();
 
-            foreach (DataRow catRow in ds.Tables["categories"].Rows)
+            if (ds != null && ds.Tables.Contains("categories"))
             {
-                lblOutput.Text += "<p/><h2 class='title-regular-2 clearfix'>Category: " + catRow["catName"].ToString() + "</h2><hr/><p/>\n";
-                foreach (DataRow prodRow in catRow.GetChildRows("cat_prods"))
+                foreach (DataRow catRow in ds.Tables["categories"].Rows)
                 {
-                    lblOutput.Text += "<div class='product' align='center'>\n";
-                    lblOutput.Text += "<img src='./images/products/" + prodRow[3] + "'/><br/>\n";
-                    lblOutput.Text += "" + prodRow[1] + "<br/>\n";
-                    lblOutput.Text += "<a href=\"ProductDetails.aspx?productNumber=" + prodRow[0].ToString() + "\"><br/>\n";
-                    lblOutput.Text += "<img src=\"../resources/images/moreinfo1.png\" onmouseover=\"this.src='../resources/images/moreinfo2.png';\" onmouseout=\"this.src='../resources/images/moreinfo1.png';\" />\n";
-                    lblOutput.Text += "</a>\n";
-                    lblOutput.Text += "</div>\n";
-                }
-            }
-            
+                    lblOutput.Text += "<p/><h2 class='title-regular-2 clearfix'>Category: " + Server.HtmlEncode(catRow["catName"].ToString()) + "</h2><hr/><p/>\n";
 
-            /*
-            foreach(DataRow row in ds.Tables["products"].Rows)
-            {
-                lblOutput.Text += row[1] + "<br/>";
-                lblOutput.Text += "<img src='./images/products/" + row[3] + "'/><br/>";
-
-            }
-            */
-            /*
-                foreach (DataRow custRow in customerOrders.Tables["Customers"].Rows)
-                {
-                    Console.WriteLine(custRow["CustomerID"].ToString());
-                    foreach (DataRow orderRow in custRow.GetChildRows(customerOrdersRelation))
+                    foreach (DataRow prodRow in catRow.GetChildRows("cat_prods"))
                     {
-                        Console.WriteLine(orderRow["OrderID"].ToString());
+                        RenderProductHtml(prodRow);
                     }
                 }
-            */
+            }
+        }
+
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            lblOutput.Text = "";
+            string keyword = txtSearch.Text.Trim();
+
+            if (string.IsNullOrEmpty(keyword))
+            {
+                DisplayAllProducts();
+                return;
+            }
+
+            DataSet ds = du.GetProductsBySearch(keyword);
+
+            if (ds != null && ds.Tables.Contains("products") && ds.Tables["products"].Rows.Count > 0)
+            {
+                lblOutput.Text = "<h3 style='color:#2c3e50;'>🔎 Search Results for: '" + Server.HtmlEncode(keyword) + "'</h3><hr/>";
+                foreach (DataRow prodRow in ds.Tables["products"].Rows)
+                {
+                    RenderProductHtml(prodRow);
+                }
+            }
+            else
+            {
+                lblOutput.Text = "<p style='color:red; font-weight:bold; margin-top:20px;'>No products found matching: '" + Server.HtmlEncode(keyword) + "'</p>";
+            }
+        }
+
+        private void RenderProductHtml(DataRow prodRow)
+        {
+            try
+            {
+                string imgFile = prodRow["productImage"].ToString();
+                string pName = prodRow["productName"].ToString();
+                string pCode = prodRow["productCode"].ToString();
+
+                lblOutput.Text += "<div class='product' align='center' style='display:inline-block; margin:10px; border:1px solid #eee; padding:10px; width:180px; vertical-align:top;'>\n";
+                lblOutput.Text += "<img src='./images/products/" + imgFile + "' style='max-width:120px; height:auto;'/><br/>\n";
+                lblOutput.Text += "<div style='margin-top:10px; height:40px;'><strong>" + Server.HtmlEncode(pName) + "</strong></div>\n";
+                lblOutput.Text += "<a href=\"ProductDetails.aspx?productNumber=" + Server.UrlEncode(pCode) + "\" class='button-small'>\n";
+                lblOutput.Text += "🔍 More Info\n";
+                lblOutput.Text += "</a>\n";
+                lblOutput.Text += "</div>\n";
+            }
+            catch (Exception ex)
+            {
+                lblOutput.Text += "";
+            }
         }
     }
 }

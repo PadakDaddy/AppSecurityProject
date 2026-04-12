@@ -600,6 +600,24 @@ namespace OWASP.WebGoat.NET.App_Code.DB
                     return ds;
             }
         }
+        public DataSet GetProductsBySearch(string keyword)
+        {
+            DataSet ds = new DataSet();
+            string sql = "SELECT ProductID, ProductName, UnitPrice, logoFileName FROM Products WHERE ProductName LIKE @keyword";
+            try
+            {
+                using (SqliteConnection connection = new SqliteConnection(_connectionString))
+                {
+                    connection.Open();
+                    SqliteCommand cmd = new SqliteCommand(sql, connection);
+                    cmd.Parameters.AddWithValue("@keyword", "%" + keyword + "%");
+                    SqliteDataAdapter da = new SqliteDataAdapter(cmd);
+                    da.Fill(ds, "products");
+                    return ds;
+                }
+            }
+            catch { return ds; }
+        }
 
     }
 }

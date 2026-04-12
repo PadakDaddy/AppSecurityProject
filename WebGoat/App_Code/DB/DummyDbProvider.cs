@@ -125,6 +125,11 @@ namespace OWASP.WebGoat.NET.App_Code.DB
         {
             get { return "Dummy"; }
         }
+        
+        public DataSet GetProductsBySearch(string keyword)
+        {
+            return new DataSet();
+        }
     }
 }
 
