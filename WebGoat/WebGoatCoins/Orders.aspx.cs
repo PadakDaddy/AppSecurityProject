@@ -31,7 +31,7 @@ namespace OWASP.WebGoat.NET.WebGoatCoins
             // 2. Capture URL parameter: e.g., ?customerID=112
             string urlParam = Request.QueryString["customerID"];
 
-            // 🛡️ [SECURE: IDOR Prevention (A01:2021)] 
+            // SECURE: IDOR Prevention
             // Logical check: If URL parameter exists, it must match the authenticated session ID.
             if (!string.IsNullOrEmpty(urlParam) && urlParam != id.ToString())
             {

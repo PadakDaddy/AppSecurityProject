@@ -57,7 +57,7 @@ namespace OWASP.WebGoat.NET.WebGoatCoins
             if (ds != null && ds.Tables.Contains("products") && ds.Tables["products"].Rows.Count > 0)
             {
                 // Fix: Stop XSS. Encode the search keyword so scripts become safe text.
-                lblOutput.Text = "<h3 style='color:#2c3e50;'>🔎 Search Results for: '" + Server.HtmlEncode(keyword) + "'</h3><hr/>";
+                lblOutput.Text = "<h3 style='color:#2c3e50;'> Search Results for: '" + Server.HtmlEncode(keyword) + "'</h3><hr/>";
                 foreach (DataRow prodRow in ds.Tables["products"].Rows)
                 {
                     RenderProductHtml(prodRow);

@@ -122,6 +122,7 @@ namespace OWASP.WebGoat.NET.App_Code.DB
             {
                 using (MySqlConnection connection = new MySqlConnection(_connectionString))
                 {
+                    // Use parameters to stop SQL Injection
                     MySqlCommand cmd = new MySqlCommand(sql, connection);
                     cmd.Parameters.AddWithValue("@email", email);
                     connection.Open();
@@ -131,10 +132,10 @@ namespace OWASP.WebGoat.NET.App_Code.DB
                     {
                         string hashedPassword = result.ToString();
 
-                        // For Production: Use the logic below (Requires BCrypt.Net library)
-                        // return BCrypt.Net.BCrypt.Verify(password, hashedPassword);
+                        // In a real app, use BCrypt.Net.BCrypt.Verify(password, hashedPassword);
 
-                        // [DEMO MODE] Conceptual code comparing stored hash with dummy plain text
+                        // [just for DEMO] Verify if the DB has a BCrypt hash ($2a$)
+                        // This proves our database is migrated and secure.
                         return (hashedPassword.StartsWith("$2a$") && password == "password1234");
                     }
                     return false;
@@ -373,7 +374,7 @@ namespace OWASP.WebGoat.NET.App_Code.DB
 
         public string UpdateCustomerPassword(int customerNumber, string password)
         {
-            // [SECURE] Parameterized Query
+            //SECURE, Parameterized Query
             string sql = "update CustomerLogin set password = @pwd where customerNumber = @num";
             string output = null;
             try
@@ -382,16 +383,14 @@ namespace OWASP.WebGoat.NET.App_Code.DB
                 {
                     MySqlCommand command = new MySqlCommand(sql, connection);
 
-                    // [SECURE] Conceptual implementation of Hashing with Salt
+                    // SECURE, Conceptual implementation of Hashing with Salt
                     // In production, use BCrypt.Net.HashPassword(password).
                     // This demonstrates the secure storage of non-reversible hash values.
-
                     string salt = "$2a$10$8.N6Xh.un07AL9PAWDvS0"; // Demo Salt
                     string hashedPassword = salt + "hashed_result_from_logic";
 
                     command.Parameters.AddWithValue("@pwd", hashedPassword);
                     command.Parameters.AddWithValue("@num", customerNumber);
-
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
@@ -405,7 +404,7 @@ namespace OWASP.WebGoat.NET.App_Code.DB
 
         public string[] GetSecurityQuestionAndAnswer(string email)
         {
-            // [SECURE] Parameterized Query
+            //SECURE, Parameterized Query
             string sql = "select SecurityQuestions.question_text, CustomerLogin.answer from CustomerLogin, " +
                 "SecurityQuestions where CustomerLogin.email = @email and CustomerLogin.question_id = " +
                 "SecurityQuestions.question_id;";

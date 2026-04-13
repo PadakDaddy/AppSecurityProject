@@ -100,12 +100,11 @@ namespace OWASP.WebGoat.NET.WebGoatCoins
             Session["CustomerNumber"] = customerNum;
             Response.Cookies.Add(new HttpCookie("customerNumber", customerNum));
 
-            // [SECURE: URL Validation to prevent Unvalidated Redirects]
+            //SECURE: URL Validation to prevent Unvalidated Redirects
             if (string.IsNullOrEmpty(returnUrl) || !returnUrl.StartsWith("/") || returnUrl.StartsWith("//"))
             {
                 returnUrl = "/WebGoatCoins/MainPage.aspx";
             }
-
             Response.Redirect(returnUrl);
         }
     }
