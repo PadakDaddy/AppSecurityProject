@@ -56,6 +56,7 @@ namespace OWASP.WebGoat.NET.WebGoatCoins
 
             if (ds != null && ds.Tables.Contains("products") && ds.Tables["products"].Rows.Count > 0)
             {
+                // Fix: Stop XSS. Encode the search keyword so scripts become safe text.
                 lblOutput.Text = "<h3 style='color:#2c3e50;'>🔎 Search Results for: '" + Server.HtmlEncode(keyword) + "'</h3><hr/>";
                 foreach (DataRow prodRow in ds.Tables["products"].Rows)
                 {
@@ -64,6 +65,7 @@ namespace OWASP.WebGoat.NET.WebGoatCoins
             }
             else
             {
+                // Fix: Stop XSS. Encode the keyword even in error messages.
                 lblOutput.Text = "<p style='color:red; font-weight:bold; margin-top:20px;'>No products found matching: '" + Server.HtmlEncode(keyword) + "'</p>";
             }
         }
@@ -78,8 +80,12 @@ namespace OWASP.WebGoat.NET.WebGoatCoins
 
                 lblOutput.Text += "<div class='product' align='center' style='display:inline-block; margin:10px; border:1px solid #eee; padding:10px; width:180px; vertical-align:top;'>\n";
                 lblOutput.Text += "<img src='./images/products/" + imgFile + "' style='max-width:120px; height:auto;'/><br/>\n";
+
+                // Fix: Stop XSS. Encode product names from the database.
                 lblOutput.Text += "<div style='margin-top:10px; height:40px;'><strong>" + Server.HtmlEncode(pName) + "</strong></div>\n";
-                lblOutput.Text += "<a href=\"ProductDetails.aspx?productNumber=" + Server.UrlEncode(pCode) + "\" class='button-small'>\n";
+
+                // Fix: Stop XSS in links. Use UrlEncode for URL parameters.
+                lblOutput.Text += "<a href=\"ProductDetails.aspx?productNumber=" + Server.UrlEncode(pCode) + "\" class='button-small'>\n"; 
                 lblOutput.Text += "🔍 More Info\n";
                 lblOutput.Text += "</a>\n";
                 lblOutput.Text += "</div>\n";

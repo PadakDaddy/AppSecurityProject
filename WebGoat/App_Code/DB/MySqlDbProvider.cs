@@ -251,8 +251,6 @@ namespace OWASP.WebGoat.NET.App_Code.DB
             }
         }
 
-        // --- 기존 GetCustomerEmails 메서드 아래에 위 코드를 추가하시면 됩니다 ---
-
         public DataSet GetCustomerDetails(string customerNumber)
         {
             /*
